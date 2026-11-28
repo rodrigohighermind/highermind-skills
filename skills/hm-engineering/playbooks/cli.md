@@ -5,6 +5,7 @@ Carregado pelo profile `cli` nos modos `init` e `implement` quando o artefato é
 ## Contrato Unix (vale pra todo CLI, TUI ou não)
 
 - **Exit codes**: `0` sucesso, `1` erro de execução, `2` erro de uso (arg inválido). Scripts e agentes dependem disso.
+- **Última linha de check diz o veredicto, nunca uma legenda.** Ferramenta que aprova ou reprova termina com o veredicto e as contagens reais (`VEREDICTO FAIL · 3 PASS · 1 FAIL`); legenda fixa dos códigos de saída vai para o `--help`. Porquê: quem lê só o fim da saída (tail, agente com saída truncada) toma a legenda por resultado, e uma linha idêntica no verde e no vermelho não informa nada. Prova: rodar com um check forçado a falhar e com tudo verde; as duas últimas linhas diferem e cada uma bate com o código de saída.
 - **stdout = dado, stderr = diagnóstico.** Output que outro programa consome vai pro stdout; progresso, warnings e erros vão pro stderr. `cli | jq` nunca pode quebrar por causa de spinner no stdout.
 - **TTY detection**: `process.stdout.isTTY` decide. Sem TTY (pipe, cron, agente): sem cores, sem spinner, sem prompt interativo, output determinístico.
 - **Structured output**: todo comando que produz dado aceita `--json` (uma linha por objeto ou documento único). Agent-first significa que outro agente vai consumir esse CLI.
