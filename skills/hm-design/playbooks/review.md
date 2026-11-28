@@ -201,6 +201,8 @@ Qualquer item presente = FAIL direto, com localizador:
 - [ ] texto terminado em reticência por falta de espaço (limite de linhas fixo, modo de truncamento ou `…` anexado no código)
 - [ ] trecho exibido terminando em dois-pontos, vírgula ou frase incompleta, ou data relativa errada com o dado real ([SKILL · Texto de interface](../SKILL.md))
 - [ ] conteúdo estruturado todo em tinta e cinza, sem cor por categoria do domínio, ou cor de categoria sem ícone e nome ([direção §8](direction.md))
+- [ ] rótulo de linha de referência (média, meta, limite) desenhado sobre o dado em vez de legenda ([direção §8b](direction.md))
+- [ ] cartões lado a lado com alturas diferentes, ou cartão que estica fora do componente de linha ([direção §9](direction.md))
 - [ ] conteúdo que vai para produto de terceiros com estrutura ou vocabulário diferentes dos do destino ([direção §3c](direction.md))
 
 Estas rejeições são profile da casa, não lei universal: em trabalho pra outra marca, o brand context do cliente substitui o taste, a barra de craft e o pixel perfect 1 permanecem.
