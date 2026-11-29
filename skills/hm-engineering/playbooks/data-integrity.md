@@ -163,6 +163,8 @@ Lista canônica que EXIGE confirmação explícita do Owner. Autorização vale 
 - Reset de profile/facts/memória persistente em app pessoal em uso
 - Restore de backup que sobrescreve estado atual sem snapshot do atual antes
 
+**Descartar arquivo fora do temporário vai para a Lixeira, não para `rm`.** Limpeza de duplicata, sobra ou arquivo errado em pasta de dado real usa o `trash` do sistema (no macOS, nativo); `rm -f` só no temporário da sessão, em cache regenerável ou quando o mesmo comando prova com `cmp` que o arquivo é cópia byte a byte de outro que fica. Porquê: `rm` em loop com alvo variável é irreversível, e a barreira de confirmação não consegue resolver o alvo, então ou interrompe a cada arquivo ou passa sem saber o que apaga; a Lixeira devolve o arquivo se o alvo estava errado. Prova: o comando de limpeza usa `trash` ou traz o `cmp` antes do `rm`, e o arquivo descartado aparece na Lixeira.
+
 Guardas de implementação:
 
 - Soft-delete por default (`deleted_at`), hard-delete é exceção auditada com recovery window antes do purge real.

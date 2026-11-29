@@ -238,7 +238,7 @@ def check_rm(args: list[str], cwd: Path) -> Verdict | None:
         return "deny", f"rm em alvo catastrófico: {' '.join(targets)}"
     outside = [t for t in targets if not is_disposable(t, cwd)]
     if outside:
-        return "ask", f"rm recursivo/forçado fora da pasta temporária da sessão: {' '.join(outside)}. Outra cópia conferida?"
+        return "ask", f"rm recursivo/forçado fora da pasta temporária da sessão: {' '.join(outside)}. Outra cópia conferida? Para descartar sem perguntar e sem perder dado, use /usr/bin/trash (volta pela Lixeira)"
     return None
 
 
