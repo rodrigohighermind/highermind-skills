@@ -208,6 +208,7 @@ await runAgentLoop({
 Todo agente que conversa com o dono do produto nasce com o comportamento abaixo. A tela dele está em `hm-design`, playbook `direction` §3d.
 
 - **Aprende em passo próprio, depois da troca, e só do que o dono disse.** Fala do agente e dado ingerido nunca viram memória. Memória tem tipo (contexto com início e fim, registro de um dia, preferência). Aprender nunca é silencioso: a resposta mostra o que foi guardado, e a memória se vê e se apaga nos ajustes.
+- **Atualização de memória é tudo ou nada.** O lote que o passo de aprender devolve (esquecer o antigo, lembrar a correção) se valida inteiro antes de aplicar: um item recusado (tamanho, formato, tipo) recusa o lote, e nada é esquecido. Porquê: aplicar o esquecer e descartar a correção apaga o fato que o dono contou, em silêncio. Junto: o que sai da memória vai para um arquivo de esquecidos, nunca some; o limite de tamanho comporta o fato real mais longo do domínio (histórico de remédio, não frase de chat); e toda falha do passo de aprender grava a resposta crua do modelo num log. Guardado é só o que está no arquivo de memória: o agente ter dito "anotado" na conversa não conta, e o passo de aprender nunca conclui da conversa que algo já foi guardado.
 - **Contexto lê o dado.** O que o dono contou explica o número (uma viagem explica uma métrica fora do padrão), e o que já foi gerado no dia se reescreve quando o contexto muda.
 - **Sem sessão guardada no modelo.** Cada turno leva conversa, memória e dados de agora; o estado mora no app.
 - **Ordem do dono não é memória.** Vira estado próprio do app. O agente discorda uma vez, com o motivo, e cumpre. Guardrail do agente nunca anula decisão que é do dono.
@@ -220,7 +221,7 @@ Todo agente que conversa com o dono do produto nasce com o comportamento abaixo.
 
 Porquê: agente sem esses mínimos esquece o que o dono disse, inventa sobre a fonte ou aprende com a própria fala, e o dono perde a confiança na primeira semana.
 
-Prova: a porta de outro agente roda e o hash do arquivo de memória fica igual antes e depois; o teste que faz o agente aprender roda numa cópia isolada da pasta de dados, nunca na real; caso de eval com ordem do dono contra o guardrail mostra uma discordância e o cumprimento.
+Prova: a porta de outro agente roda e o hash do arquivo de memória fica igual antes e depois; o teste que faz o agente aprender roda numa cópia isolada da pasta de dados, nunca na real; caso de eval com ordem do dono contra o guardrail mostra uma discordância e o cumprimento; teste com lote "esquecer A, lembrar B" em que B é inválido termina com A ainda na memória, nada no arquivo de esquecidos e a resposta crua no log; caso de eval em que o agente disse "anotado" sem ter gravado termina com o fato no arquivo de memória.
 
 ### Transformação que não pode trocar palavra
 
