@@ -105,6 +105,8 @@ Sem a prova da linha, o item é `NOT_VERIFIED`, nunca PASS. Screenshot parado s�
 
 Estado que só existe com permissão do sistema ou hardware (gravação ativa, câmera, localização) ganha gancho de QA: a interface aceita o estado injetado por variável de ambiente, alimentado por dados reais produzidos por outro processo. Assim o estado é revisado e capturado sem a permissão, e a prova de "estado forçado e visto" (§6a) vale para ele também. Gancho de QA que depende de dado assíncrono dispara na chegada do dado, nunca por espera fixa: espera fixa captura tela vazia na máquina lenta e desperdiça tempo na rápida.
 
+Tela que promete algo que depende de permissão do sistema (lembrete, notificação, localização) lê o estado real da permissão ao aparecer e, se estiver negada, diz isso no próprio lugar da promessa, com o caminho para ligar (botão que abre o ajuste do sistema). O porquê: o sistema pode negar sem avisar o app, e a tela segue prometendo um lembrete que nunca chega. Prova: com a permissão negada no sistema, a tela mostra o aviso e o caminho; com ela concedida, o aviso some.
+
 Proteção que impede a própria captura (janela excluída de compartilhamento de tela) fica desligada só no bundle de QA, por opção explícita, e ligada em todo o resto. A captura falhar no bundle normal é o teste de que a proteção vale.
 
 ## 6a3. Honestidade do dado
