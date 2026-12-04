@@ -216,6 +216,10 @@ Vale para modal, sheet, dialog, popover e drawer.
 4. **Painel desenhado dentro da view** (menu ou seletor próprio, em vez do componente do sistema): nenhuma decoração do contêiner fica numa camada acima do conteúdo; a borda vai junto do preenchimento, no fundo (`.background`, não `.overlay`). Por quê: camada sobreposta ao contêiner cruza o painel aberto. Fechar ao clicar fora não é elemento clicável: observar o clique sem consumi-lo (monitor de evento local) e fechar quando ele não mudou o estado, nunca uma área de toque invisível, que engole o clique e ganha cursor de mão. Prova: render com o painel aberto por cima da borda do contêiner, e um clique fora que fecha o painel e ainda aciona o que foi clicado.
 5. **A camada por cima segue a aparência escolhida no app.** Claro ou escuro aplicado na janela principal não chega sozinho a toda camada: em app nativo, a folha (sheet) e a janela auxiliar podem seguir o sistema. Aplicar a escolha do app dentro de cada camada, a partir da mesma preferência. Porquê: a folha abre no modo errado justamente para quem escolheu um modo diferente do sistema. Prova: captura da folha aberta com o app em claro e o sistema em escuro, e o inverso.
 
+## 11b3. Composição em camadas (vídeo programático e cena HTML)
+
+Em composição empilhada sobre HTML (vídeo renderizado por React, cena com recorte sobre texto), **toda camada tem posição explícita, mídia incluída**: o vídeo ou imagem vai no mesmo contêiner absoluto das outras camadas, e a ordem de empilhamento é declarada (ordem dos irmãos posicionados ou `z-index`), nunca deduzida da ordem no DOM. Porquê: elemento sem `position` é pintado abaixo de todo elemento posicionado, qualquer que seja a ordem no código, então o recorte da pessoa some atrás do texto que devia ficar atrás dela. Prova: still renderizado no quadro em que as camadas se sobrepõem, conferido antes do render completo, mostrando a camada de frente por cima.
+
 ## 11c. Destino da direção
 
 Direção aprovada vive no repo como `DESIGN.md` (tokens com a razão de cada escolha em prosa) ou no design system existente, nunca só na conversa. Mudança de direção é diff nesse arquivo.
