@@ -279,6 +279,13 @@ Porquê: o que a ingestão não mapeou não existe para o resto do produto, e re
 
 Porquê: o fallback de proximidade troca um "não sei" visível por um erro silencioso, que grava o valor na entidade errada e faz a entidade certa sumir. Prova: um documento com vários blocos, em que um cabeçalho usa nome diferente do cadastro, sai com aquele bloco sem associação e nenhum outro bloco recebe o valor dele; a listagem completa contra a fonte bate linha a linha.
 
+### Número que entra em conta
+
+- **Número usado em cálculo vem de campo numérico do schema, nunca de regex sobre texto escrito para humano.** Quando um modelo ou uma fonte entrega quantidade, dose, preço ou peso, o número tem campo próprio, tipado e com unidade, e o código calcula por ele. O texto livre fica como reserva: só lido quando o campo falta, fora de parênteses e notas, e o resultado marcado como inferido.
+- **Selo de qualidade do todo só quando a parte que o justifica carrega a maior parte do valor.** "Fonte oficial", "verificado", "medido": se só um componente minoritário tem o selo, o agregado não herda.
+
+Porquê: prosa explica, compara e cita outros números ("escalado a partir de X"), e a heurística de pegar o maior ou o primeiro número grava o valor de contexto como canônico, corrompendo tudo que soma em cima dele. Prova: um caso com o número certo no campo e outro número maior entre parênteses no texto sai com o valor do campo; sem o campo, a reserva ignora o parêntese; um agregado em que o item com selo pesa menos da metade sai sem o selo.
+
 ## Disaster recovery (multi-user / produção pública)
 
 | Métrica | Pergunta | Típico |
