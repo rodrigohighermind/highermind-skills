@@ -36,6 +36,10 @@ Contrato público ou entre serviços: REST, RPC, webhook, SDK, schema de evento.
 
 Assinatura HMAC com timestamp (rejeitar acima de 5 minutos), entrega pelo menos uma vez com retry exponencial, `event_id` para dedupe no receptor, payload mínimo com o id para buscar o estado atual. O receptor responde 2xx rápido e processa assíncrono.
 
+### 5b. Handler de mensagem de bot ou canal
+
+Todo handler que despacha mensagem por tipo (texto, foto, áudio, documento, localização, figurinha) termina num ramo final que responde ao remetente quando o tipo não é suportado, e falha no processamento de um tipo suportado vira aviso na conversa, nunca drop silencioso. O porquê: o canal aceita tipos que o código não previu, e mensagem que não cai em ramo nenhum some sem erro, sem log e sem o usuário saber que não foi lida. Prova: um teste por tipo de mídia que o canal aceita, incluindo os não tratados, que confere que cada um produz resposta ou aviso; tipo novo no canal sem teste é finding.
+
 ## 6. Autorização
 
 Toda rota checa identidade **e** posse do recurso, no servidor. Id difícil de adivinhar não é autorização. Multi-tenant: o tenant vem da sessão, nunca do body ou da query. Teste de negação (usuário A pedindo recurso de B) é obrigatório em rota nova.
