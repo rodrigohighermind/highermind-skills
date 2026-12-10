@@ -25,6 +25,8 @@ done = subprocess.run(["claude", "-p", prompt, "--output-format", "json"], env=e
 
 Filtro de exclusão no env, `env.pop("...KEY")` ou `del env["...KEY"]` são reconhecidos pelo gate como remoção. Timeout e checagem do exit sempre.
 
+**Adapter de CLI de modelo: quatro invariantes, provados por smoke.** Todo adapter que chama CLI de modelo (validação adversarial, revisor, juiz, extrator): (1) nunca fixa modelo por padrão, o modelo vem da config do usuário e override só por parâmetro explícito; (2) stdin sempre fechado (`< /dev/null`, `stdin=subprocess.DEVNULL`); (3) timeout no subprocess, com estouro tratado como falha do pedido; (4) keys de API fora do env. Porquê: modelo fixado que a conta de assinatura não aceita e stdin aberto não dão erro, dão processo preso esperando entrada, e a etapa trava sem log. Prova: smoke do adapter no gate do projeto que roda um prompt mínimo pela CLI real e confere saída parseada e exit 0 dentro do prazo, mais um teste que monta o comando e reprova `-m`/`--model` fixo sem override e stdin não fechado.
+
 ## 1. Local-first: o modelo é a última camada
 
 Regex, cache e dado bruto local resolvem antes do modelo. Listagem, total, status, parsing determinístico: zero token. Hierarquia de custo:
