@@ -204,7 +204,7 @@ grep -nE 'db\.delete\(|TRUNCATE|DROP |DELETE FROM|CASCADE|deleteMany|\.destroy\(
 | Check | Critério |
 |---|---|
 | Automático | Existe e dispara sozinho (schedule ou evento como `before-quit`) |
-| Atômico | Snapshot consistente: sqlite `.backup`/`VACUUM INTO`, `pg_dump --serializable`, nunca `cp` de DB quente |
+| Atômico | Snapshot consistente: sqlite `.backup`/`VACUUM INTO`, `pg_dump --serializable`, nunca `cp` de DB quente. Em modo WAL, copiar só o arquivo principal perde o que ainda está no `-wal`, mesmo sem escrita em andamento. Prova: o teste grava um registro, faz o backup, abre a cópia e encontra o registro |
 | Versionado | Múltiplas gerações com timestamp, não só "o último" |
 | Criptografado | Em repouso e em trânsito quando sai da máquina |
 | Off-site | Cópia geográfica separada pra dado que importa (S3 outra região, git remoto privado) |
