@@ -80,6 +80,7 @@ Proporcional ao trabalho, mas o baseline é:
 - teclado e foco visível;
 - contraste e `prefers-reduced-motion`;
 - console sem erro;
+- régua de escala verde em todas as telas: raio, borda, altura, letra, peso e posição do título dentro dos tokens ([direção §8](direction.md));
 - comparação com a tese visual aprovada (direção) e com a referência (pixel perfect).
 
 ## 6a. Acabamento: a classe de defeito
