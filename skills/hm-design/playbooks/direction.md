@@ -60,9 +60,13 @@ Prova: cada tela nova entra no review com a referência do tipo e o inventário 
 
 **Conteúdo com destino em produto de terceiros.** Quando o que a tela monta vai ser enviado a um produto que o usuário já usa (relógio, calendário, banco, editor), esse produto é a referência do tipo: estrutura, ordem e vocabulário da tela seguem os dele, porque é lá que o usuário vai ver o resultado. Porquê: tela com nomes e estrutura próprios obriga o usuário a traduzir de cabeça, e o que chega ao destino não bate com o que ele aprovou. Prova: no review, cada bloco e termo da tela ao lado do equivalente no produto de destino; termo sem equivalente é divergência declarada.
 
+**Material que o agente gera para o cliente final.** Proposta, orçamento ou mensagem que o produto monta e o dono do negócio envia ao cliente dele segue o modelo que esse dono já usa (ordem, tom, fórmulas de abertura e fecho), e a forma tem régua no build: uma família de fonte só, sem itálico decorativo e sem marcação crua no texto final (asterisco, cerquilha, tag). Porquê: esse material sai com o nome do negócio, e o texto gerado traz de volta a mistura de estilos e a marcação do modelo a cada geração, sem passar por tela nenhuma que alguém revise. Prova: a régua roda sobre o material renderizado de casos reais, falha com uma segunda fonte, um itálico e uma marcação plantados, e o resultado fica lado a lado com um exemplar real do dono.
+
 ## 3d. Padrão aprovado vira padrão da casa
 
 Tipo de tela que um produto da casa já resolveu e o dono aprovou é a referência daquele tipo para os próximos (§3c, passo 1). O produto novo parte da medida do código de origem (geometria, papéis tipográficos, transição), não de um redesenho. Divergir é decisão declarada, com o motivo.
+
+**Vale em outra plataforma e em marca de terceiro.** Quando o dono cita um produto da casa como referência, a estrutura visual do produto novo parte das medidas do pacote de design da casa (fonte e papéis tipográficos, barra lateral, folha, raios, cartões), mesmo que o novo seja web e a origem nativa, e mesmo que a marca seja de um cliente. A marca do cliente entra em cor de acento, ícone e fotografia, nunca na estrutura nem na fonte de leitura. As medidas se leem do pacote antes do primeiro traço, não da lembrança do produto. Porquê: direção desenhada do zero a partir da marca do cliente herda os maneirismos dela e perde o acabamento que o dono já aprovou, e ele lê o resultado como datado na primeira apresentação. Prova: tabela com cada medida estrutural do protótipo ao lado do valor do pacote, e captura lado a lado com o produto citado; o que difere é só acento, ícone e imagem.
 
 Tela de ajustes, o padrão:
 
