@@ -79,6 +79,8 @@ No script: registrar `page.on("console")` e `page.on("pageerror")` **antes** do 
 
 App nativo macOS: captura por id da janela do próprio processo (`-l`, nunca a tela inteira) antes do render offscreen; janela escolhida pelo PID, visível e de maior área, nunca a primeira da lista; imagem uniforme não vale como prova; o que o sistema desenha por cima da view (barra de rolagem, cursor, destaque de arrastar, menu, alerta) só conta visto na captura da janela real de um pacote `.app` de QA com bundle id próprio (binário solto sai em branco; offscreen só para layout estático), e item de review nunca volta ao Owner como "fica para você conferir" ([review §6c](playbooks/review.md)).
 
+Arquivo entregue também é tela: apresentação, documento ou PDF só se declara conferido depois de visto renderizado página a página a partir do arquivo final; o que vai para celular ou aparelho de terceiro sai em imagem inteira por página ou PDF ([direction §3c](playbooks/direction.md)).
+
 ## Fechamento
 
 Fechamento do HM Orbit, mais: direção em uma frase, assinatura visual e razão, estados cobertos, viewports realmente vistos, findings separados entre quebra objetiva, acessibilidade e gosto. `product-ready` é do Owner.
